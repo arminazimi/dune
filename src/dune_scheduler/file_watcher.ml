@@ -1307,7 +1307,7 @@ let add_watch t path =
     Ok ()
   | Inotify inotify ->
     (try Ok (Inotify.add inotify (Path.to_string path)) with
-     | Unix.Unix_error (ENOENT, _, _) -> Error `Does_not_exist)
+     | Unix.Unix_error ((ENOENT | ENOTDIR), _, _) -> Error `Does_not_exist)
   | Fswatch_win fswatch ->
     (match path with
      | In_build_dir _ -> Code_error.raise "attempted to watch a directory in build" []
